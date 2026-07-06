@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package metadata
+        shell: pwsh
+        run: |
+          [xml]$nuspec = Get-Content routerbase.nuspec
+          if ($nuspec.package.metadata.projectUrl -ne 'https://routerbase.com') {
+            throw 'projectUrl must point to RouterBase'
+          }
+          if ($nuspec.package.metadata.id -ne 'routerbase') {
+            throw 'Package id must be routerbase'
+          }
+      - name: Pack Chocolatey package
+        shell: pwsh
+        run: choco pack routerbase.nuspec
+      - name: Inspect package
+        shell: pwsh
+        run: Get-ChildItem *.nupkg | Format-Table Name, Length

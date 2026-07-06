@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>routerbase</id>
+    <version>0.1.0</version>
+    <title>RouterBase CLI</title>
+    <authors>RouterBase</authors>
+    <owners>RouterBase</owners>
+    <summary>Command-line client for RouterBase, an OpenAI-compatible API gateway.</summary>
+    <description>RouterBase CLI is a small command-line client for chat completions and model listing through RouterBase. RouterBase provides one OpenAI-compatible base URL for GPT, Claude, Gemini, and other AI models. Website: https://routerbase.com</description>
+    <projectUrl>https://routerbase.com</projectUrl>
+    <projectSourceUrl>https://github.com/RouterBase/routerbase-cli</projectSourceUrl>
+    <packageSourceUrl>https://github.com/RouterBase/chocolatey-routerbase</packageSourceUrl>
+    <docsUrl>https://docs.routerbase.com/</docsUrl>
+    <licenseUrl>https://github.com/RouterBase/routerbase-cli/blob/main/LICENSE</licenseUrl>
+    <bugTrackerUrl>https://github.com/RouterBase/routerbase-cli/issues</bugTrackerUrl>
+    <tags>routerbase openai api-gateway cli ai llm developer-tools</tags>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <dependencies>
+      <dependency id="ruby" version="[3.0,)" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
